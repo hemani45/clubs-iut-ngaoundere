@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Gestion des Clubs</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- À AJOUTER DANS CHAQUE HTML (index.html, connexion.html, etc.) -->
+
+<!-- PWA Manifest -->
+<link rel="manifest" href="manifest.json">
+
+<!-- Icône pour tous les appareils -->
+<link rel="icon" href="icon-192x192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192x192.png">
+
+<!-- Configuration PWA -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<!-- Couleur du thème -->
+<meta name="theme-color" content="#d32f2f">
+
+<!-- Viewport important pour mobile -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+</head>
+<body>
+    <!-- En-tête avec logo -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-section">
+                <img src=".logo.png" alt="Logo IUT" class="logo">
+                <div class="titles">
+                    <h1>Gestion des Clubs Étudiants</h1>
+                    <h2>IUT de Ngaoundéré</h2>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Accueil</a>
+                <a href="inscription.html"><i class="fas fa-user-plus"></i> Inscription</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main>
+        <section class="form-section">
+            <div class="form-container">
+                <h2><i class="fas fa-sign-in-alt"></i> Connexion</h2>
+                <p class="form-subtitle">Accédez à votre tableau de bord</p>
+                
+                <form id="form-connexion">
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="email" name="email" required 
+                               placeholder="exemple@iut-ndere.cm">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="motdepasse"><i class="fas fa-lock"></i> Mot de passe</label>
+                        <input type="password" id="motdepasse" name="motdepasse" required
+                               placeholder="Votre mot de passe">
+                        <div class="password-actions">
+                            <button type="button" id="toggle-password" class="btn-text">
+                                <i class="fas fa-eye"></i> Afficher
+                            </button>
+                            <a href="#" class="btn-text" id="forgot-password">
+                                <i class="fas fa-question-circle"></i> Mot de passe oublié ?
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="remember" name="remember">
+                        <label for="remember">Se souvenir de moi</label>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-large">
+                            <i class="fas fa-sign-in-alt"></i> Se connecter
+                        </button>
+                        <a href="inscription.html" class="btn btn-secondary">
+                            <i class="fas fa-user-plus"></i> Créer un compte
+                        </a>
+                    </div>
+                    
+                    <div class="form-message" id="message"></div>
+                    
+                    <div class="separator">
+                        <span>Ou connectez-vous avec</span>
+                    </div>
+                    
+                    <div class="social-login">
+                        <button type="button" class="btn-social google">
+                            <i class="fab fa-google"></i> Google
+                        </button>
+                        <button type="button" class="btn-social microsoft">
+                            <i class="fab fa-microsoft"></i> Microsoft
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="form-footer">
+                    <div class="info-card">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            <h4>Première connexion ?</h4>
+                            <p>Si vous n'avez pas encore de compte, <a href="inscription.html">inscrivez-vous ici</a>. 
+                            Vous pourrez ensuite rejoindre des clubs, participer aux événements et créer votre propre club avec un code spécial.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <h4>Sécurité</h4>
+                            <p>Vos informations sont sécurisées avec Firebase Authentication. 
+                            Nous ne partageons jamais vos données personnelles.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>© 2024 IUT de Ngaoundéré - Projet NoSQL</p>
+            <p class="tech">Firebase • Firestore • JavaScript • HTML/CSS</p>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
+    <script src="connexion.js"></script>
+    <script>
+// Enregistrement du Service Worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./service-worker.js')
+      .then(function(registration) {
+        console.log('Service Worker OK:', registration.scope);
+      })
+      .catch(function(error) {
+        console.log("Erreur Service Worker:", error);
+      });
+  });
+}
+</script>
+</body>
+<style>
+    /* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    color: #333;
+    background-color: #f5f5f5;
+}
+
+/* ===== EN-TÊTE ===== */
+.header {
+    background: #d32f2f; /* Rouge */
+    padding: 10px 0;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo rond petit */
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid white;
+    object-fit: cover;
+}
+
+.titles h1 {
+    color: white;
+    font-size: 1.2rem;
+}
+
+.titles h2 {
+    color: #FFD700; /* Jaune */
+    font-size: 0.9rem;
+}
+
+/* Navigation */
+.nav-links {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+.nav-links a:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* ===== PAGE ACCUEIL ===== */
+.welcome-section {
+    background: white;
+    padding: 30px;
+    margin: 20px auto;
+    max-width: 1000px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.welcome-content h3 {
+    color: #d32f2f;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.welcome-content > p {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #666;
+}
+
+/* Features */
+.features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.feature {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid #eee;
+}
+
+.feature-icon {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+/* Boutons */
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background: #d32f2f;
+    color: white;
+}
+
+.btn-secondary {
+    background: white;
+    color: #d32f2f;
+    border: 1px solid #d32f2f;
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.login-link a {
+    color: #d32f2f;
+    text-decoration: none;
+}
+
+/* Info section */
+.info-section {
+    background: #e8f4f8;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+.info-content h4 {
+    color: #1976d2;
+    margin-bottom: 10px;
+}
+
+.note {
+    background: #fff8e1;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 5px;
+    font-size: 0.9em;
+}
+
+/* ===== PAGE INSCRIPTION/CONNEXION ===== */
+.form-section {
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+.form-container {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.form-container h2 {
+    color: #d32f2f;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.form-subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* Form groups */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.form-actions {
+    margin-top: 20px;
+}
+
+.form-message {
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    text-align: center;
+}
+
+/* ===== PIED DE PAGE ===== */
+.footer {
+    background: #2c3e50;
+    color: white;
+    padding: 20px 0;
+    margin-top: 30px;
+    text-align: center;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .features {
+        grid-template-columns: 1fr;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .btn {
+        text-align: center;
+    }
+}
+</style>
+</html>

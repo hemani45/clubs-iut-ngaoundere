@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créer un Club - Gestion des Clubs</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- À AJOUTER DANS CHAQUE HTML (index.html, connexion.html, etc.) -->
+
+<!-- PWA Manifest -->
+<link rel="manifest" href="manifest.json">
+
+<!-- Icône pour tous les appareils -->
+<link rel="icon" href="icon-192x192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192x192.png">
+
+<!-- Configuration PWA -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<!-- Couleur du thème -->
+<meta name="theme-color" content="#d32f2f">
+
+<!-- Viewport important pour mobile -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+</head>
+<body>
+    <!-- En-tête -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-section">
+               <img src="./logo.png" alt="Logo IUT" class="logo">
+                <div class="titles">
+                    <h1>Créer un Club</h1>
+                    <h2>Gestion des Clubs</h2>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-btn accueil">Accueil</a>
+                <a href="dashboard.html" class="nav-btn dashboard">Tableau de bord</a>
+                <button id="deconnexion-btn" class="nav-btn deconnexion">Déconnexion</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main>
+        <section class="form-section">
+            <div class="form-container">
+                <h2><span class="form-icon">🏗️</span> Créer un nouveau club</h2>
+                <p class="form-subtitle">Remplissez le formulaire ci-dessous pour créer votre club. Vous aurez besoin d'un code spécial fourni par l'administration.</p>
+                
+                <!-- Indicateur de progression -->
+                <div class="progress-bar">
+                    <div class="progress-step active" data-step="1">Informations</div>
+                    <div class="progress-step" data-step="2">Code secret</div>
+                    <div class="progress-step" data-step="3">Confirmation</div>
+                </div>
+                
+                <form id="form-creer-club">
+                    <!-- Étape 1: Informations du club -->
+                    <div class="form-step active" id="step-1">
+                        <h3 class="step-title"><span class="step-number">1</span> Informations du club</h3>
+                        
+                        <div class="form-group">
+                            <label for="nom-club">
+                                <span class="label-icon">🏷️</span> Nom du club *
+                            </label>
+                            <input type="text" id="nom-club" name="nom-club" required 
+                                   placeholder="Ex: Club Informatique" maxlength="50"
+                                   oninput="validerEtape1()">
+                            <div class="error-message" id="error-nom"></div>
+                            <small>Maximum 50 caractères</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="description-club">
+                                <span class="label-icon">📝</span> Description *
+                            </label>
+                            <textarea id="description-club" name="description-club" required 
+                                      placeholder="Décrivez les objectifs et activités de votre club..." 
+                                      rows="4" maxlength="500"
+                                      oninput="validerEtape1()"></textarea>
+                            <div class="error-message" id="error-description"></div>
+                            <small>Maximum 500 caractères</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>
+                                <span class="label-icon">🏷️</span> Tags (1 à 3 maximum)
+                            </label>
+                            <div class="tags-container" id="tags-container">
+                                <label class="tag-option">
+                                    <input type="checkbox" name="tag" value="informatique" onchange="validerTags()">
+                                    <span class="tag-badge">💻 Informatique</span>
+                                </label>
+                                <label class="tag-option">
+                                    <input type="checkbox" name="tag" value="programmation" onchange="validerTags()">
+                                    <span class="tag-badge">🔧 Programmation</span>
+                                </label>
+                                <label class="tag-option">
+                                    <input type="checkbox" name="tag" value="sport" onchange="validerTags()">
+                                    <span class="tag-badge">⚽ Sport</span>
+                                </label>
+                                <label class="tag-option">
+                                    <input type="checkbox" name="tag" value="culture" onchange="validerTags()">
+                                    <span class="tag-badge">🎨 Culture</span>
+                                </label>
+                                <label class="tag-option">
+                                    <input type="checkbox" name="tag" value="scientifique" onchange="validerTags()">
+                                    <span class="tag-badge">🔬 Scientifique</span>
+                                </label>
+                                <label class="tag-option">
+                                    <input type="checkbox" name="tag" value="artistique" onchange="validerTags()">
+                                    <span class="tag-badge">🎭 Artistique</span>
+                                </label>
+                            </div>
+                            <div class="error-message" id="error-tags"></div>
+                            <small>Sélectionnez 1 à 3 tags maximum</small>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="window.location.href='dashboard.html'">
+                                Annuler
+                            </button>
+                            <button type="button" class="btn btn-primary" onclick="passerEtape2()" id="btn-etape1">
+                                Suivant <span class="btn-icon">→</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Étape 2: Code secret -->
+                    <div class="form-step" id="step-2">
+                        <h3 class="step-title"><span class="step-number">2</span> Code de vérification</h3>
+                        <p class="step-description">
+                            Pour créer un club, vous devez disposer d'un code spécial fourni par l'administration.
+                        </p>
+                        
+                        <div class="form-group">
+                            <label for="code-secret">
+                                <span class="label-icon">🔐</span> Code secret *
+                            </label>
+                            <input type="password" id="code-secret" name="code-secret" required 
+                                   placeholder="Entrez le code à 8 caractères" maxlength="20"
+                                   oninput="validerCode()">
+                            <div class="error-message" id="error-code"></div>
+                            <small>Code fourni par l'administration</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirmation-code">
+                                <span class="label-icon">✓</span> Confirmer le code *
+                            </label>
+                            <input type="password" id="confirmation-code" name="confirmation-code" required 
+                                   placeholder="Répétez le code" maxlength="20"
+                                   oninput="validerCode()">
+                            <div class="error-message" id="error-confirmation"></div>
+                        </div>
+                        
+                        <div class="info-card warning">
+                            <div class="info-icon">⚠️</div>
+                            <div>
+                                <h4>Important</h4>
+                                <p>Ce code ne peut être utilisé qu'une seule fois. Après création du club, le code sera invalidé.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="retourEtape1()">
+                                <span class="btn-icon">←</span> Retour
+                            </button>
+                            <button type="button" class="btn btn-primary" onclick="validerEtCreer()" id="btn-creer">
+                                <span class="btn-icon">🏗️</span> Créer le club
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Étape 3: Confirmation -->
+                    <div class="form-step" id="step-3">
+                        <h3 class="step-title"><span class="step-number">3</span> Confirmation</h3>
+                        
+                        <div class="confirmation-container">
+                            <div class="success-icon">✅</div>
+                            <h4>Club créé avec succès !</h4>
+                            <p>Votre club a été créé avec succès. Vous êtes maintenant le président de ce club.</p>
+                            
+                            <div class="club-summary" id="club-summary">
+                                <!-- Rempli dynamiquement -->
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-primary" onclick="redirigerDashboard()">
+                                    Aller au tableau de bord
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Messages -->
+                    <div id="message-container">
+                        <div id="message" class="form-message"></div>
+                    </div>
+                </form>
+                
+                <!-- Aide -->
+                <div class="form-footer">
+                    <div class="info-card">
+                        <div class="info-icon">ℹ️</div>
+                        <div>
+                            <h4>Rôle de président</h4>
+                            <p>En tant que président, vous pourrez :</p>
+                            <ul>
+                                <li>Gérer les membres du club</li>
+                                <li>Publier des annonces</li>
+                                <li>Créer des événements</li>
+                                <li>Modifier les informations du club</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Plateforme de gestion des clubs étudiants</p>
+            <p>IUT de Ngaoundéré</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
+    
+    <!-- Fichier principal avec la logique Firebase -->
+    <script src="creer_club.js"></script>
+    <script>
+// Enregistrement du Service Worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./service-worker.js')
+      .then(function(registration) {
+        console.log('Service Worker OK:', registration.scope);
+      })
+      .catch(function(error) {
+        console.log("Erreur Service Worker:", error);
+      });
+  });
+}
+</script>
+</body>
+<style>
+    /* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    color: #333;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== BARRE ROUGE EN HAUT ===== */
+.header-top-bar {
+    background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+    height: 5px;
+    width: 100%;
+}
+
+/* ===== EN-TÊTE ===== */
+.header {
+    background: white;
+    padding: 12px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo petit et rond */
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 3px solid #d32f2f;
+    object-fit: cover;
+    background: white;
+    padding: 2px;
+}
+
+.titles h1 {
+    color: #2c3e50;
+    font-size: 1.3rem;
+    margin-bottom: 2px;
+    font-weight: 600;
+}
+
+.titles h2 {
+    color: #d32f2f;
+    font-size: 0.85rem;
+    font-weight: normal;
+}
+
+/* Navigation avec boutons normaux */
+.nav-links {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.nav-btn {
+    color: white;
+    text-decoration: none;
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    display: inline-block;
+    text-align: center;
+    min-width: 100px;
+}
+
+/* Bouton Accueil */
+.nav-btn.accueil {
+    background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.nav-btn.accueil:hover {
+    background: linear-gradient(135deg, #43a047 0%, #1b5e20 100%);
+    transform: translateY(-2px);
+}
+
+/* Bouton Tableau de bord */
+.nav-btn.dashboard {
+    background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.nav-btn.dashboard:hover {
+    background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
+    transform: translateY(-2px);
+}
+
+/* Bouton Déconnexion */
+.nav-btn.deconnexion {
+    background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+    border-color: rgba(255, 255, 255, 0.3);
+    font-weight: 600;
+}
+
+.nav-btn.deconnexion:hover {
+    background: linear-gradient(135deg, #b71c1c 0%, #8b0000 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(211, 47, 47, 0.3);
+}
+
+/* ===== CONTENU PRINCIPAL ===== */
+main {
+    flex: 1;
+    padding: 2rem 1.5rem;
+}
+
+.form-section {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.form-container {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(211, 47, 47, 0.1);
+    border: 1px solid rgba(211, 47, 47, 0.1);
+}
+
+/* Titres */
+.form-container h2 {
+    background: linear-gradient(135deg, #d32f2f, #b71c1c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+    font-size: 1.8rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.form-subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 1.05rem;
+}
+
+/* ===== PROGRESS BAR ===== */
+.progress-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.progress-bar::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 20px;
+    right: 20px;
+    height: 2px;
+    background: rgba(211, 47, 47, 0.2);
+    z-index: 1;
+    transform: translateY(-50%);
+}
+
+.progress-step {
+    position: relative;
+    z-index: 2;
+    background: white;
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    color: #95a5a6;
+    border: 2px solid rgba(211, 47, 47, 0.2);
+    transition: all 0.3s ease;
+}
+
+.progress-step.active {
+    background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+    color: white;
+    border-color: rgba(211, 47, 47, 0.3);
+    box-shadow: 0 4px 12px rgba(211, 47, 47, 0.2);
+}
+
+/* ===== FORM STEPS ===== */
+/* CORRECTION IMPORTANTE : Les étapes doivent être cachées par défaut */
+.form-step {
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.form-step.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+    animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.step-title {
+    font-size: 1.3rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+    color: white;
+    border-radius: 50%;
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: 0 3px 6px rgba(211, 47, 47, 0.3);
+}
+
+.step-description {
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* ===== FORM GROUPS ===== */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #444;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: white;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #d32f2f;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.1);
+}
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* ===== TAGS ===== */
+.tags-container {
+    margin-top: 10px;
+}
+
+.tags-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tag-option {
+    cursor: pointer;
+}
+
+.tag-option input[type="checkbox"] {
+    display: none;
+}
+
+.tag-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    background: #f8f9fa;
+    border: 2px solid rgba(211, 47, 47, 0.2);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    color: #555;
+}
+
+.tag-option input[type="checkbox"]:checked + .tag-badge {
+    background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+    color: white;
+    border-color: rgba(211, 47, 47, 0.3);
+    box-shadow: 0 2px 8px rgba(211, 47, 47, 0.2);
+}
+
+.tag-badge:hover {
+    transform: translateY(-2px);
+    border-color: #d32f2f;
+}
+
+/* ===== INFO CARDS ===== */
+.info-card {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    border: 1px solid rgba(211, 47, 47, 0.1);
+}
+
+.info-card.warning {
+    background: #fff3cd;
+    border-left: 5px solid #ffc107;
+}
+
+.info-icon {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: #d32f2f;
+}
+
+.info-card h4 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.info-card p {
+    color: #666;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* ===== ERROR MESSAGES ===== */
+.error-message {
+    color: #d32f2f;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    min-height: 20px;
+}
+
+/* ===== FORM MESSAGES ===== */
+.form-message {
+    padding: 15px;
+    border-radius: 12px;
+    margin: 20px 0;
+    font-size: 0.95rem;
+    background: white;
+    border: 1px solid rgba(211, 47, 47, 0.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.form-message.error {
+    background: #ffebee;
+    color: #c0392b;
+    border-left: 4px solid #e74c3c;
+}
+
+.form-message.success {
+    background: #e8f6ef;
+    color: #27ae60;
+    border-left: 4px solid #2ecc71;
+}
+
+.form-message.info {
+    background: #e8f4fc;
+    color: #2980b9;
+    border-left: 4px solid #3498db;
+}
+
+/* ===== BUTTONS ===== */
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid rgba(211, 47, 47, 0.1);
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+    color: white;
+    box-shadow: 0 6px 15px rgba(211, 47, 47, 0.2);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #b71c1c 0%, #8b0000 100%);
+    box-shadow: 0 10px 20px rgba(211, 47, 47, 0.3);
+}
+
+.btn-secondary {
+    background: white;
+    color: #d32f2f;
+    border: 2px solid #d32f2f;
+}
+
+.btn-secondary:hover {
+    background: #d32f2f;
+    color: white;
+    box-shadow: 0 10px 20px rgba(211, 47, 47, 0.3);
+}
+
+/* CORRECTION : Boutons désactivés */
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* ===== CONFIRMATION STEP ===== */
+.confirmation-container {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.success-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    color: #2ecc71;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.confirmation-container h4 {
+    color: #27ae60;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.confirmation-container p {
+    color: #666;
+    max-width: 500px;
+    margin: 0 auto 25px;
+    line-height: 1.6;
+}
+
+.club-summary {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 400px;
+    margin: 0 auto 30px;
+    border: 1px solid rgba(211, 47, 47, 0.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.club-summary p {
+    margin: 10px 0;
+    color: #2c3e50;
+}
+
+.club-summary strong {
+    color: #d32f2f;
+    min-width: 120px;
+    display: inline-block;
+}
+
+/* ===== FORM FOOTER ===== */
+.form-footer {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid rgba(211, 47, 47, 0.1);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+    color: white;
+    text-align: center;
+    padding: 30px 0 20px;
+    margin-top: auto; /* Changé pour pousser en bas */
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-content p {
+    margin-bottom: 10px;
+    opacity: 0.9;
+    font-size: 1rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .nav-btn {
+        min-width: 90px;
+        padding: 7px 16px;
+        font-size: 0.85rem;
+    }
+    
+    .form-container {
+        padding: 25px 20px;
+        margin: 20px;
+    }
+    
+    .form-container h2 {
+        font-size: 1.6rem;
+    }
+    
+    .progress-bar {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+    
+    .progress-bar::before {
+        display: none;
+    }
+    
+    .progress-step {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .tags-options {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .titles h1 {
+        font-size: 1.1rem;
+    }
+    
+    .titles h2 {
+        font-size: 0.8rem;
+    }
+    
+    .form-container {
+        padding: 20px 15px;
+    }
+    
+    .tag-badge {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .step-title {
+        font-size: 1.1rem;
+    }
+}
+</style>
+</html>

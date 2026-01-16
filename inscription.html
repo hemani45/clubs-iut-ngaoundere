@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - Gestion des Clubs</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- À AJOUTER DANS CHAQUE HTML (index.html, connexion.html, etc.) -->
+
+<!-- PWA Manifest -->
+<link rel="manifest" href="manifest.json">
+
+<!-- Icône pour tous les appareils -->
+<link rel="icon" href="icon-192x192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192x192.png">
+
+<!-- Configuration PWA -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<!-- Couleur du thème -->
+<meta name="theme-color" content="#d32f2f">
+
+<!-- Viewport important pour mobile -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+</head>
+<body>
+    <!-- En-tête avec logo -->
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <img src="./logo.png" alt="Logo IUT" class="logo">
+                <div class="titles">
+                    <h1>Gestion des Clubs Étudiants</h1>
+                    <h2>IUT de Ngaoundéré</h2>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Accueil</a>
+                <a href="connexion.html">Connexion</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main>
+        <section class="form-section">
+            <div class="form-container">
+                <h2>Créer votre compte</h2>
+                <p class="form-subtitle">Rejoignez la plateforme de gestion des clubs étudiants</p>
+                
+                <form id="form-inscription">
+                    <div class="form-group">
+                        <label for="nom">Nom *</label>
+                        <input type="text" id="nom" name="nom" required 
+                               placeholder="Votre nom">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="prenom">Prénom *</label>
+                        <input type="text" id="prenom" name="prenom" required
+                               placeholder="Votre prénom">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required
+                               placeholder="exemple@iut-ndere.cm">
+                        <small>Utilisez votre email académique si possible</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="motdepasse">Mot de passe *</label>
+                        <input type="password" id="motdepasse" name="motdepasse" required
+                               placeholder="Minimum 6 caractères">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmation">Confirmer le mot de passe *</label>
+                        <input type="password" id="confirmation" name="confirmation" required
+                               placeholder="Répétez le mot de passe">
+                    </div>
+                    
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="conditions" name="conditions" required>
+                        <label for="conditions">
+                            J'accepte les <a href="#">conditions d'utilisation</a> et la 
+                            <a href="#">politique de confidentialité</a>
+                        </label>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-large">
+                            S'inscrire
+                        </button>
+                        <a href="connexion.html" class="btn btn-secondary">
+                            Déjà un compte ? Se connecter
+                        </a>
+                    </div>
+                    
+                    <div class="form-message" id="message"></div>
+                </form>
+                
+                <div class="form-footer">
+                    <p>En vous inscrivant, vous pourrez :</p>
+                    <ul>
+                        <li>Rejoindre des clubs existants</li>
+                        <li>Participer aux événements</li>
+                        <li>Recevoir les publications</li>
+                        <li>Créer un club (avec code spécial)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer>
+        <div class="footer-content">
+            <p>© 2024 IUT de Ngaoundéré - Projet NoSQL</p>
+            <p class="tech">Firebase • Firestore • JavaScript • HTML/CSS</p>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
+    <script src="inscription.js"></script>
+    <script>
+// Enregistrement du Service Worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./service-worker.js')
+      .then(function(registration) {
+        console.log('Service Worker OK:', registration.scope);
+      })
+      .catch(function(error) {
+        console.log("Erreur Service Worker:", error);
+      });
+  });
+}
+</script>
+</body>
+<style>
+    /* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: #f8fafc;
+    min-height: 100vh;
+}
+
+/* ===== EN-TÊTE ===== */
+.header {
+    background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+    padding: 15px 0;
+    box-shadow: 0 4px 12px rgba(183, 28, 28, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo rond en haut à gauche */
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 3px solid white;
+    object-fit: cover;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    background: white;
+    padding: 5px;
+}
+
+.titles h1 {
+    color: rgb(228, 8, 8);
+    font-size: 1.5rem;
+    margin-bottom: 3px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.titles h2 {
+    color: #FFD700;
+    font-size: 0.9rem;
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+/* Navigation */
+.nav-links {
+    display: flex;
+    gap: 15px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-links a:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* ===== SECTIONS COMMUNES ===== */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+.section-title {
+    color: #d32f2f;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    text-align: center;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(to right, #d32f2f, #FFD700);
+    border-radius: 2px;
+}
+
+/* ===== PAGE ACCUEIL ===== */
+.welcome-section {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    margin: 30px 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e9ecef;
+}
+
+.welcome-content h3 {
+    color: #2c3e50;
+    font-size: 2rem;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.welcome-content > p {
+    color: #666;
+    font-size: 1.05rem;
+    margin-bottom: 40px;
+    text-align: center;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+}
+
+/* Features */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin: 40px 0;
+}
+
+.feature-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid #e9ecef;
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    border-color: #d32f2f;
+    box-shadow: 0 15px 30px rgba(211, 47, 47, 0.1);
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(to right, #d32f2f, #FFD700);
+}
+
+.feature-icon {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    display: inline-block;
+    background: linear-gradient(135deg, #d32f2f, #FF6B6B);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.feature-card h4 {
+    color: #2c3e50;
+    margin-bottom: 12px;
+    font-size: 1.2rem;
+}
+
+.feature-card p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Boutons */
+.action-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin: 40px 0 20px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 14px 32px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    min-width: 180px;
+    text-align: center;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(183, 28, 28, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(183, 28, 28, 0.4);
+    background: linear-gradient(135deg, #b71c1c 0%, #d32f2f 100%);
+}
+
+.btn-secondary {
+    background: white;
+    color: #d32f2f;
+    border: 2px solid #d32f2f;
+}
+
+.btn-secondary:hover {
+    background: #d32f2f;
+    color: white;
+    transform: translateY(-3px);
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.login-link p {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.login-link a {
+    color: #d32f2f;
+    text-decoration: none;
+    font-weight: 600;
+    position: relative;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+/* Section info */
+.info-section {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    border-radius: 15px;
+    padding: 35px;
+    margin-top: 40px;
+    border-left: 5px solid #2196f3;
+}
+
+.info-content h4 {
+    color: #1976d2;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+}
+
+.info-content p {
+    margin-bottom: 15px;
+    line-height: 1.7;
+    color: #2c3e50;
+}
+
+.note {
+    background: #fff8e1;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+    border-left: 4px solid #ffb300;
+    font-size: 0.95rem;
+}
+
+/* ===== PAGE INSCRIPTION ===== */
+.form-section {
+    max-width: 800px;
+    margin: 30px auto;
+}
+
+.form-container {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e9ecef;
+}
+
+.form-container h2 {
+    color: #d32f2f;
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 2rem;
+}
+
+.form-subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 35px;
+    font-size: 1rem;
+}
+
+/* Groupes de formulaire */
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #d32f2f;
+    background: white;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.1);
+}
+
+.form-group small {
+    display: block;
+    margin-top: 6px;
+    color: #777;
+    font-size: 0.85rem;
+}
+
+/* Checkbox */
+.form-group.checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.form-group.checkbox input {
+    width: auto;
+    margin-top: 5px;
+    flex-shrink: 0;
+}
+
+.form-group.checkbox label {
+    font-weight: normal;
+    margin-bottom: 0;
+    line-height: 1.5;
+}
+
+.form-group.checkbox a {
+    color: #d32f2f;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.form-group.checkbox a:hover {
+    text-decoration: underline;
+}
+
+/* Actions du formulaire */
+.form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.btn-large {
+    padding: 16px 40px;
+    font-size: 1.1rem;
+}
+
+/* Messages */
+.form-message {
+    padding: 15px;
+    border-radius: 10px;
+    margin: 20px 0;
+    text-align: center;
+    font-weight: 500;
+    border: 2px solid transparent;
+    font-size: 0.95rem;
+}
+
+.form-message.success {
+    background: #e8f5e9;
+    border-color: #c8e6c9;
+    color: #2e7d32;
+}
+
+.form-message.error {
+    background: #ffebee;
+    border-color: #ffcdd2;
+    color: #c62828;
+}
+
+/* Footer du formulaire */
+.form-footer {
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 1px solid #eee;
+}
+
+.form-footer p {
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+}
+
+.form-footer ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.form-footer li {
+    padding: 10px 0;
+    color: #555;
+    position: relative;
+    padding-left: 28px;
+    font-size: 0.95rem;
+}
+
+.form-footer li:before {
+    content: "✓";
+    color: #4caf50;
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* ===== PIED DE PAGE ===== */
+.footer {
+    background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+    color: white;
+    padding: 40px 0 20px;
+    margin-top: 60px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.footer-content p {
+    margin-bottom: 10px;
+    opacity: 0.9;
+}
+
+.tech {
+    color: #bdc3c7;
+    font-size: 0.9rem;
+    font-style: italic;
+    opacity: 0.7;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .welcome-content h3 {
+        font-size: 1.6rem;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .form-container {
+        padding: 30px 20px;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .titles h1 {
+        font-size: 1.3rem;
+    }
+    
+    .titles h2 {
+        font-size: 0.8rem;
+    }
+    
+    .welcome-section {
+        padding: 25px 20px;
+    }
+    
+    .form-container {
+        padding: 25px 15px;
+    }
+}
+</style>
+</html>

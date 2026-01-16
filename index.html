@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Clubs - IUT Ngaoundéré</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- À AJOUTER DANS CHAQUE HTML (index.html, connexion.html, etc.) -->
+
+<!-- PWA Manifest -->
+<link rel="manifest" href="manifest.json">
+
+<!-- Icône pour tous les appareils -->
+<link rel="icon" href="icon-192x192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192x192.png">
+
+<!-- Configuration PWA -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<!-- Couleur du thème -->
+<meta name="theme-color" content="#d32f2f">
+
+<!-- Viewport important pour mobile -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+</head>
+<body>
+    <!-- En-tête avec logo -->
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+               <img src="./logo.png" alt="Logo IUT" class="logo">
+                <div class="titles">
+                    <h1>Gestion des Clubs Étudiants</h1>
+                    <h2>IUT de Ngaoundéré</h2>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main>
+        <section class="welcome-section">
+            <div class="welcome-content">
+                <h3>Bienvenue sur la plateforme de gestion</h3>
+                <p>
+                    Système centralisé pour la gestion de tous les clubs étudiants de l'IUT de Ngaoundéré.
+                    Inscrivez-vous pour accéder aux clubs, événements et publications.
+                </p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-icon">👥</div>
+                        <p>Rejoignez des clubs</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">📢</div>
+                        <p>Publications et annonces</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">📅</div>
+                        <p>Calendrier des événements</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🏗️</div>
+                        <p>Créez votre club</p>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="inscription.html" class="btn btn-primary">
+                        S'inscrire
+                    </a>
+                    <a href="connexion.html" class="btn btn-secondary">
+                        Se connecter
+                    </a>
+                </div>
+                
+                <div class="login-link">
+                    <p>Déjà inscrit ? <a href="connexion.html">Connectez-vous ici</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Information supplémentaire -->
+        <section class="info-section">
+            <div class="info-content">
+                <h4>Comment ça marche ?</h4>
+                <p>
+                    <strong>1. Inscription :</strong> Créez votre compte en 30 secondes<br>
+                    <strong>2. Tableau de bord :</strong> Accédez à tous les clubs disponibles<br>
+                    <strong>3. Rejoindre un club :</strong> Participez aux activités<br>
+                    <strong>4. Créer un club :</strong> Avez-vous un code spécial ? Créez votre propre club !
+                </p>
+                <p class="note">
+                    <strong>Note :</strong> Pour créer un club, vous devez disposer d'un code fourni par l'administration.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer>
+        <div class="footer-content">
+            <p>© 2024 IUT de Ngaoundéré - Projet NoSQL</p>
+            <p class="tech">Firebase • Firestore • JavaScript • HTML/CSS</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+// Enregistrement du Service Worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./service-worker.js')
+      .then(function(registration) {
+        console.log('Service Worker OK:', registration.scope);
+      })
+      .catch(function(error) {
+        console.log("Erreur Service Worker:", error);
+      });
+  });
+}
+</script>
+</body>
+<style>
+    /* Ajouts pour la nouvelle page d'accueil */
+
+.login-link {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.login-link p {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.login-link a {
+    color: #d32f2f;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+.note {
+    background: #fff8e1;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border-left: 4px solid #ffb300;
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
+    /* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    min-height: 100vh;
+}
+
+/* En-tête */
+header {
+    background: linear-gradient(135deg, #d32f2f 0%, #f57c00 100%);
+    padding: 20px 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    border: 3px solid white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.titles h1 {
+    color: white;
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.titles h2 {
+    color: #ffeb3b;
+    font-size: 1.2rem;
+    font-weight: normal;
+}
+
+/* Section principale */
+main {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.welcome-section {
+    background: white;
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.welcome-content h3 {
+    color: #d32f2f;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+.welcome-content > p {
+    color: #666;
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Features */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+    margin: 40px 0;
+}
+
+.feature {
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+    border: 2px solid #e9ecef;
+}
+
+.feature:hover {
+    transform: translateY(-5px);
+    border-color: #d32f2f;
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.feature p {
+    color: #333;
+    font-weight: 500;
+}
+
+/* Boutons */
+.action-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.btn {
+    padding: 15px 35px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #d32f2f 0%, #f57c00 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(211, 47, 47, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(211, 47, 47, 0.4);
+}
+
+.btn-secondary {
+    background: white;
+    color: #d32f2f;
+    border: 2px solid #d32f2f;
+}
+
+.btn-secondary:hover {
+    background: #d32f2f;
+    color: white;
+}
+
+.btn-small {
+    padding: 10px 25px;
+    font-size: 0.9rem;
+    margin-top: 20px;
+}
+
+/* Section info */
+.info-section {
+    background: #e3f2fd;
+    border-radius: 15px;
+    padding: 30px;
+    margin-top: 30px;
+    border-left: 5px solid #2196f3;
+}
+
+.info-content h4 {
+    color: #1976d2;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.info-content p {
+    margin-bottom: 15px;
+    line-height: 1.7;
+}
+
+/* Pied de page */
+footer {
+    background: #2c3e50;
+    color: white;
+    padding: 30px 0;
+    margin-top: 60px;
+    text-align: center;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-content p {
+    margin-bottom: 10px;
+}
+
+.tech {
+    color: #bdc3c7;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .logo-section {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .titles h1 {
+        font-size: 1.5rem;
+    }
+    
+    .titles h2 {
+        font-size: 1rem;
+    }
+    
+    .features {
+        grid-template-columns: 1fr;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn {
+        width: 100%;
+        max-width: 300px;
+        text-align: center;
+    }
+}
+</style>
+</html>
